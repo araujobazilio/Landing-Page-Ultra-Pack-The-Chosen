@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cortes de The Chosen - Vídeos prontos para viralizar">
+    <meta property="og:image" content="images/hero.png">
+    <title>Cortes de The Chosen - Vídeos Virais de Fé</title>
+    <link rel="icon" href="images/hero.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #c9a227;
+            --gold-light: #d4af37;
+            --gold-dark: #a8871f;
+            --black: #000000;
+            --black-light: #0a0a0a;
+            --black-medium: #1a1a1a;
+            --white: #ffffff;
+            --gray: #888888;
+            --gray-dark: #333333;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVBAR FIXO ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 15px 0;
+            z-index: 1000;
+            transform: translateY(-100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar.visible {
+            transform: translateY(0);
+        }
+
+        .navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .navbar-logo span {
+            font-weight: 800;
+            font-size: 18px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== BOTÕES ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            color: var(--black);
+            box-shadow: 0 10px 40px rgba(201, 162, 39, 0.4);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(201, 162, 39, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .btn-small {
+            padding: 12px 28px;
+            font-size: 14px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 30px;
+            background: 
+                radial-gradient(ellipse at top, rgba(201, 162, 39, 0.1) 0%, transparent 50%),
+                linear-gradient(180deg, var(--black) 0%, var(--black-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201, 162, 39, 0.03) 0%, transparent 50%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 10px 25px;
+            background: rgba(201, 162, 39, 0.15);
+            border: 1px solid rgba(201, 162, 39, 0.3);
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gold-light);
+            margin-bottom: 30px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero-title {
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-title span {
+            display: block;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, #f0d060 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-cross {
+            margin: 50px auto;
+            animation: fadeInUp 0.8s ease 0.5s both;
+            filter: drop-shadow(0 0 30px rgba(201, 162, 39, 0.5));
+        }
+
+        .hero-cross svg {
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        .hero-cross:hover svg {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 50px rgba(201, 162, 39, 0.8));
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        @keyframes scroll {
+            0% { opacity: 1; top: 8px; }
+            100% { opacity: 0; top: 30px; }
+        }
+
+        /* ===== SEÇÃO COMO FUNCIONA ===== */
+        .section {
+            padding: 100px 30px;
+        }
+
+        .section-dark {
+            background: var(--black-light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Stats Grid */
+        .stats-container {
+            max-width: 800px;
+            margin: 0 auto 80px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            background: var(--black-medium);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid var(--gray-dark);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-item:first-child {
+            border-right: 1px solid var(--gray-dark);
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .stat-sublabel {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* Process Steps */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .step-card {
+            text-align: center;
+            position: relative;
+            padding: 30px 20px;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--black);
+            box-shadow: 0 15px 40px rgba(201, 162, 39, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--gold-light);
+        }
+
+        .step-description {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* ===== SEÇÃO CONTEÚDO ===== */
+        .content-section {
+            background: 
+                url('images/bg-content.jpg') center/cover no-repeat;
+            position: relative;
+        }
+
+        .content-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0.9) 100%);
+        }
+
+        .content-section .section-inner {
+            position: relative;
+            z-index: 2;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 50px rgba(201, 162, 39, 0.2);
+        }
+
+        .content-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        /* ===== SEÇÃO BÔNUS ===== */
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .bonus-card {
+            background: var(--black-medium);
+            border-radius: 20px;
+            padding: 50px 30px;
+            text-align: center;
+            border: 2px solid var(--gold);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bonus-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(201, 162, 39, 0.2);
+        }
+
+        .bonus-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+        }
+
+        .bonus-icon svg {
+            width: 36px;
+            height: 36px;
+        }
+
+        .bonus-description {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* ===== SEÇÃO PREÇO ===== */
+        .pricing-section {
+            background: 
+                url('images/bg-pricing.jpg') center/cover no-repeat fixed;
+            position: relative;
+        }
+
+        .pricing-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.95) 100%);
+        }
+
+        .pricing-section .section-inner {
+            position: relative;
+            z-index: 2;
+        }
+
+        .pricing-box {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(201, 162, 39, 0.3);
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201, 162, 39, 0.1) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        .pricing-box-inner {
+            position: relative;
+            z-index: 2;
+        }
+
+        .pricing-image {
+            width: 200px;
+            height: auto;
+            margin: 0 auto 30px;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .price-old {
+            font-size: 18px;
+            color: var(--gray);
+            text-decoration: line-through;
+            margin-bottom: 10px;
+        }
+
+        .price-current {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        .price-current .currency {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-top: 15px;
+        }
+
+        .price-current .amount {
+            font-size: 80px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .price-current .cents {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-top: 15px;
+        }
+
+        .price-installment {
+            font-size: 16px;
+            color: var(--white);
+            margin-bottom: 25px;
+        }
+
+        .price-note {
+            font-size: 14px;
+            color: var(--gray);
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 20px 40px;
+            font-size: 18px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 10px 40px rgba(201, 162, 39, 0.4); }
+            50% { box-shadow: 0 15px 60px rgba(201, 162, 39, 0.6); }
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .trust-badge-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--black);
+            padding: 60px 30px 30px;
+            text-align: center;
+            border-top: 1px solid var(--gray-dark);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .footer-title {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .footer-title span {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-text {
+            font-size: 14px;
+            color: var(--gray);
+            margin-top: 20px;
+        }
+
+        /* ===== ANIMAÇÕES ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 992px) {
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .steps-grid::before {
+                display: none;
+            }
+
+            .bonus-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 60px 20px;
+            }
+
+            .hero {
+                padding: 80px 20px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .stat-item:first-child {
+                border-right: none;
+                border-bottom: 1px solid var(--gray-dark);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-box {
+                padding: 40px 25px;
+            }
+
+            .price-current .amount {
+                font-size: 60px;
+            }
+
+            .trust-badges {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .navbar-inner {
+                padding: 0 15px;
+            }
+
+            .navbar-logo span {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Fixo -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <div class="navbar-logo">
+                <img src="images/logo.png" alt="The Chosen">
+                <span>THE CHOSEN</span>
+            </div>
+            <a href="#checkout" class="btn btn-gold btn-small">Garantir Acesso</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Transforme fé em engajamento com vídeos que tocam corações</div>
+            
+            <h1 class="hero-title">
+                CORTES DE
+                <span>THE CHOSEN</span>
+            </h1>
+            
+            <p class="hero-description">
+                Conecte seu público com momentos intensos da vida de Jesus. Cortes prontos para viralizar e crescer seu perfil com propósito.
+            </p>
+
+            <div class="hero-cross">
+                <svg width="120" height="160" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="45" y="0" width="30" height="160" rx="2" fill="url(#gold-gradient)"/>
+                    <rect x="0" y="35" width="120" height="30" rx="2" fill="url(#gold-gradient)"/>
+                    <defs>
+                        <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#c9a227"/>
+                            <stop offset="50%" stop-color="#d4af37"/>
+                            <stop offset="100%" stop-color="#f0d060"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#checkout" class="btn btn-gold">Começar Agora!</a>
+                <a href="#como-funciona" class="btn btn-outline">Saiba Mais</a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Como Funciona -->
+    <section class="section section-dark" id="como-funciona">
+        <div class="section-header animate-on-scroll">
+            <h2 class="section-title">Como Funciona?</h2>
+            <p class="section-subtitle">Você terá acesso a vídeos prontos e legendados com cenas emocionantes da vida de Jesus.</p>
+        </div>
+
+        <div class="stats-container animate-on-scroll">
+            <div class="stat-item">
+                <div class="stat-number">+200</div>
+                <div class="stat-label">Vídeos Prontos</div>
+                <div class="stat-sublabel">em 4K e 8K</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">+150</div>
+                <div class="stat-label">Imagens</div>
+                <div class="stat-sublabel">Alta Qualidade</div>
+            </div>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card animate-on-scroll">
+                <div class="step-number">1</div>
+                <h3 class="step-title">BAIXE</h3>
+                <p class="step-description">Acesse a biblioteca de conteúdo e faça o download das cenas que desejar.</p>
+            </div>
+            <div class="step-card animate-on-scroll">
+                <div class="step-number">2</div>
+                <h3 class="step-title">POSTE</h3>
+                <p class="step-description">Poste os vídeos mais emocionantes e leve mensagens de fé e inspiração para milhares.</p>
+            </div>
+            <div class="step-card animate-on-scroll">
+                <div class="step-number">3</div>
+                <h3 class="step-title">VIRALIZE</h3>
+                <p class="step-description">Alcance milhares, inspire corações e construa um perfil que gera impacto e renda.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conteúdo Diversificado -->
+    <section class="section content-section">
+        <div class="section-inner">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Conteúdo Diversificado</h2>
+                <p class="section-subtitle">Tenha em mãos cortes tocantes que mostram momentos marcantes da trajetória de Jesus.</p>
+            </div>
+
+            <div class="content-grid animate-on-scroll">
+                <div class="content-card">
+                    <img src="images/content1.jpg" alt="Conteúdo 1">
+                </div>
+                <div class="content-card">
+                    <img src="images/content2.png" alt="Conteúdo 2">
+                </div>
+                <div class="content-card">
+                    <img src="images/content3.png" alt="Conteúdo 3">
+                </div>
+                <div class="content-card">
+                    <img src="images/content4.png" alt="Conteúdo 4">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bônus -->
+    <section class="section section-dark" id="bonus">
+        <div class="section-header animate-on-scroll">
+            <h2 class="section-title">Bônus</h2>
+        </div>
+
+        <div class="bonus-grid">
+            <div class="bonus-card animate-on-scroll">
+                <div class="bonus-icon">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="#0a0a0a" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <p class="bonus-description">Tenha acesso a 20 aulas totalmente grátis ao nosso curso de edição avançada pelo Capcut.</p>
+            </div>
+            <div class="bonus-card animate-on-scroll">
+                <div class="bonus-icon">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="18" height="18" rx="4" stroke="#0a0a0a" stroke-width="2"/>
+                        <text x="12" y="16" text-anchor="middle" fill="#0a0a0a" font-size="12" font-weight="bold">M</text>
+                    </svg>
+                </div>
+                <p class="bonus-description">Aprenda a automatizar suas postagens no Instagram e ganhar milhares de seguidores toda semana.</p>
+            </div>
+            <div class="bonus-card animate-on-scroll">
+                <div class="bonus-icon">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 4h12a2 2 0 012 2v12a2 2 0 01-2 2H4" stroke="#0a0a0a" stroke-width="2"/>
+                        <path d="M4 4v16" stroke="#0a0a0a" stroke-width="2"/>
+                        <text x="11" y="11" text-anchor="middle" fill="#0a0a0a" font-size="4" font-weight="bold">E-BOOK</text>
+                    </svg>
+                </div>
+                <p class="bonus-description">Tenha acesso a e-books que irão te auxiliar a manter seu engajamento e fazer dinheiro com o seu perfil.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preço e Checkout -->
+    <section class="section pricing-section" id="checkout">
+        <div class="section-inner">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Quanto vale o investimento?</h2>
+            </div>
+
+            <div class="pricing-box animate-on-scroll">
+                <div class="pricing-box-inner">
+                    <img src="images/pricing-product.png" alt="The Chosen Pack" class="pricing-image">
+                    
+                    <p class="price-old">De R$ 109,90</p>
+                    
+                    <div class="price-current">
+                        <span class="currency">R$</span>
+                        <span class="amount">29</span>
+                        <span class="cents">,90</span>
+                    </div>
+                    
+                    <p class="price-installment">ou <strong>4x de R$ 7,47</strong></p>
+                    
+                    <p class="price-note">Pagamento único e acesso vitalício</p>
+                    
+                    <a href="https://payfast.greenn.com.br/74742/offer/12FfAh?ch_id=13773&b_id_1=74036&b_offer_1=vf4cUo&b_id_2=74633&b_offer_2=8yUMcg&b_id_3=104414&b_offer_3=629NxH&a_id=1531120" target="_blank" class="btn btn-gold btn-checkout">
+                        Garantir Meu Acesso!
+                    </a>
+                </div>
+            </div>
+
+            <div class="trust-badges animate-on-scroll">
+                <div class="trust-badge">
+                    <div class="trust-badge-icon">🔒</div>
+                    <span>Compra Segura</span>
+                </div>
+                <div class="trust-badge">
+                    <div class="trust-badge-icon">🛡️</div>
+                    <span>Privacidade Protegida</span>
+                </div>
+                <div class="trust-badge">
+                    <div class="trust-badge-icon">✅</div>
+                    <span>Satisfação Garantida</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">
+            <img src="images/logo.png" alt="The Chosen">
+            <div class="footer-title">CORTES DE <span>THE CHOSEN</span></div>
+        </div>
+        <p class="footer-text">© 2025 Cortes de The Chosen | Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Navbar aparece ao scroll
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('visible');
+            } else {
+                navbar.classList.remove('visible');
+            }
+        });
+
+        // Animação ao scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // Parallax sutil no hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const heroImage = document.querySelector('.hero-image');
+            if (heroImage && scrolled < 800) {
+                heroImage.style.transform = `translateY(${scrolled * 0.1}px)`;
+            }
+        });
+
+        // Contador animado para stats
+        const animateValue = (element, start, end, duration) => {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                element.textContent = '+' + Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        };
+
+        // Trigger animação dos números quando visível
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const value = parseInt(stat.textContent.replace('+', ''));
+                        animateValue(stat, 0, value, 2000);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsContainer = document.querySelector('.stats-container');
+        if (statsContainer) {
+            statsObserver.observe(statsContainer);
+        }
+    </script>
+</body>
+</html>
